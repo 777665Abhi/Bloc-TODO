@@ -8,6 +8,7 @@ class Todo extends Equatable {
   final DateTime createdAt;
   final DateTime? completedAt;
 
+  //We
   const Todo({
     required this.id,
     required this.title,
