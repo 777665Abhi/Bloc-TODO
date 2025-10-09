@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'bloc/todo_bloc.dart';
-import 'bloc/todo_event.dart';
+import 'cubit/todo_cubit.dart';
 import 'screens/splash_screen.dart';
 
 void main() {
@@ -14,7 +13,7 @@ class TodoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => TodoBloc()..add(const LoadTodos()),
+      create: (context) => TodoCubit()..loadTodos(),
       child: MaterialApp(
         title: 'Todo App',
         debugShowCheckedModeBanner: false,

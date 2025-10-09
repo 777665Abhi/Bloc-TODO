@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../bloc/todo_bloc.dart';
-import '../bloc/todo_event.dart';
-import '../bloc/todo_state.dart';
+import '../cubit/todo_cubit.dart';
+import '../cubit/todo_state.dart';
 import '../models/todo.dart';
 import 'add_todo_screen.dart';
 
@@ -17,7 +16,7 @@ class TodoListScreen extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         elevation: 0,
       ),
-      body: BlocBuilder<TodoBloc, TodoState>(
+      body: BlocBuilder<TodoCubit, TodoState>(
         builder: (context, state) {
           if (state is TodoLoading) {
             return const Center(
@@ -42,7 +41,7 @@ class TodoListScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () {
-                      context.read<TodoBloc>().add(const LoadTodos());
+                      context.read<TodoCubit>().loadTodos();
                     },
                     child: const Text('Retry'),
                   ),
@@ -84,7 +83,7 @@ class TodoListScreen extends StatelessWidget {
                 return TodoItem(
                   todo: todo,
                   onToggle: () {
-                    context.read<TodoBloc>().add(ToggleTodo(id: todo.id));
+                    context.read<TodoCubit>().toggleTodo(todo.id);
                   },
                   onDelete: () {
                     _showDeleteDialog(context, todo);
@@ -128,7 +127,7 @@ class TodoListScreen extends StatelessWidget {
             ),
             TextButton(
               onPressed: () {
-                context.read<TodoBloc>().add(DeleteTodo(id: todo.id));
+                context.read<TodoCubit>().deleteTodo(todo.id);
                 Navigator.of(context).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
